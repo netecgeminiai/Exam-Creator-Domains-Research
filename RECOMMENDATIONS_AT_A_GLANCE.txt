@@ -1,0 +1,422 @@
+================================================================================
+NETEC.COM EXAM CREATOR - RECOMMENDATIONS AT A GLANCE
+================================================================================
+
+DATE: April 2026
+RESEARCH: "Assessment Item Characteristics Across Educational Domains"
+FOR: Gabriel (Netec.com Architecture)
+
+================================================================================
+THE FINDING IN ONE SENTENCE
+================================================================================
+
+Different educational domains (Technical, Soft Skills, Academic) have 
+fundamentally different assessment requirements. One universal specification 
+will fail for all of them.
+
+================================================================================
+THE RECOMMENDATION IN ONE SENTENCE
+================================================================================
+
+Build a THREE-LAYER ARCHITECTURE: 
+- Layer 1 (core, universal) 
+- Layer 2 (domain-specific specs: technical, soft_skills, academic)
+- Layer 3 (custom extensions)
+
+================================================================================
+KEY METRICS THAT DIFFER BY DOMAIN
+================================================================================
+
+METRIC                  TECHNICAL       SOFT_SKILLS     ACADEMIC
+─────────────────────────────────────────────────────────────────────────
+Discrimination (a)      > 0.60          > 0.40          > 0.30
+Difficulty (p)          0.50-0.70       0.50-0.60       0.60-0.80
+IRT Model               3PL             2PL/Rasch       3PL
+Reliability (α)         ≥ 0.85          ≥ 0.75          ≥ 0.80
+Vignette Length         200-400 words   300-600 words   100-300 words
+Time per Item           2-5 min         3-6 min         1-3 min
+Scoring                 Binary/Partial  Likert/Best     MCQ:Binary/Essay:Rubric
+Lab/Simulation          Required        Not applicable  Rare
+Guessing Control        N/A (labs)      N/A             Critical
+Review Process          SME only        SME + Psych     Peer review
+Exemplar Vendors        Cisco/AWS       PMI/AXELOS      Universities
+
+================================================================================
+DECISION TREE: WHICH DOMAIN?
+================================================================================
+
+START
+ |
+ +-- Does it have hands-on lab/simulation? 
+ |    YES → TECHNICAL
+ |    NO  ↓
+ |
+ +-- Does it have conflicting priorities/stakeholders?
+ |    YES → SOFT_SKILLS
+ |    NO  ↓
+ |
+ +-- Is there ONE correct answer?
+      YES → ACADEMIC
+      NO  → REDESIGN
+
+================================================================================
+IMPLEMENTATION PHASES
+================================================================================
+
+PHASE 1 (Weeks 1-3):     Core Schema + TECHNICAL spec
+PHASE 2 (Weeks 4-6):     SOFT_SKILLS spec + ACADEMIC spec
+PHASE 3 (Weeks 7-8):     QA workflow + auto-detection
+PHASE 4 (Week 9):        Documentation + launch
+
+EFFORT: 8-10 weeks (1 architect + 2 engineers)
+COST: Moderate (schema design is lightweight)
+
+================================================================================
+CRITICAL SUCCESS FACTORS
+================================================================================
+
+1. DON'T FORCE ONE SPEC - Each domain has different standards
+2. AUTO-DETECT DOMAIN - Fewer creator errors
+3. SHOW PSYCHOMETRIC TARGETS - Educate while enforcing
+4. DIFFERENT REVIEW TEAMS - Technical/Soft Skills/Academic need different experts
+5. STANDARDS BUILT-IN - xAPI, SCORM, IMS-QTI compliance
+
+================================================================================
+TECHNICAL DOMAIN REQUIREMENTS
+================================================================================
+
+Item Types:
+ - Lab simulation (interactive environment)
+ - Troubleshooting scenario
+ - Vignette MCQ (200-400 words with diagram)
+
+Success Criteria:
+ - Must be objectively verifiable
+ - Must be testable in actual environment
+ - Examples: "Show 'ip ospf database' output" OR "Routing table has route X"
+
+Psychometrics:
+ - Discrimination target: a > 0.60 (strong)
+ - Difficulty target: p = 0.50-0.70
+ - IRT Model: 3PL (but guessing = N/A for labs)
+
+Review:
+ - SME (technical expert) REQUIRED
+ - Lab testing REQUIRED before deployment
+ - Discrimination analysis REQUIRED
+
+Vendors: Cisco, AWS, Microsoft, CompTIA
+
+================================================================================
+SOFT_SKILLS DOMAIN REQUIREMENTS
+================================================================================
+
+Item Types:
+ - Situational Judgment Test (SJT)
+ - Scenario vignette (300-600 words)
+ - Case study with judgment calls
+
+Scenario Must Include:
+ - 3+ stakeholders with different interests
+ - Conflicting priorities (timeline vs quality vs cost, etc.)
+ - Some intentional ambiguity
+ - Realistic organizational context
+
+Response Options:
+ - 4-5 options, ALL plausible
+ - Rated for "appropriateness" (1-5 scale)
+ - Best answer is context-dependent
+
+Psychometrics:
+ - Discrimination target: a > 0.40 (moderate is OK)
+ - Difficulty target: p = 0.50-0.60
+ - IRT Model: Rasch or 2PL
+ - Multidimensionality is acceptable
+
+Review:
+ - SME (domain expert: PM, IT Manager, etc.) REQUIRED
+ - Psychologist/I.O. Specialist REQUIRED
+ - Job analysis alignment REQUIRED
+
+Vendors: PMI, AXELOS, Scrum.org
+
+================================================================================
+ACADEMIC DOMAIN REQUIREMENTS
+================================================================================
+
+Item Types:
+ - Multiple Choice (simple or vignette)
+ - Short Answer
+ - Essay (with rubric)
+
+Correct Answer:
+ - ONE objectively correct answer
+ - Distractors = common misconceptions (not random)
+ - No ambiguity about right/wrong
+
+Cognitive Level:
+ - Align to Bloom's taxonomy (remember/understand/apply/analyze/evaluate/create)
+ - Most items: understand → apply level
+ - Can include higher-order thinking (analysis)
+
+Psychometrics:
+ - Discrimination target: a > 0.30 (acceptable)
+ - Difficulty target: p = 0.60-0.80
+ - IRT Model: 3PL (guessing parameter CRITICAL)
+ - Use 4-5 options to reduce guessing advantage
+
+Rubrics (for essays):
+ - 3+ scoring dimensions
+ - Clear level descriptions
+ - Inter-rater reliability target: ≥ 0.70
+
+Review:
+ - Peer review (subject matter expert + colleague)
+ - Content validity alignment (learning objectives)
+
+Vendors: Universities, EdTech platforms
+
+================================================================================
+ARCHITECTURE BLUEPRINT
+================================================================================
+
+LAYER 1: CORE SCHEMA (Universal, ~50 fields)
+├─ Metadata (id, title, version, domain, language, etc.)
+├─ Content (body, formatting)
+├─ Taxonomy (subject, subtopic, keywords)
+├─ Rights Management (owner, permissions, license)
+└─ Audit Trail (created_by, last_modified, change history)
+
+LAYER 2A: TECHNICAL_SPEC
+├─ Lab simulation properties
+├─ Troubleshooting structure
+├─ Vignette MCQ requirements (200-400 words, diagram required)
+├─ IRT 3PL targets (a > 0.60)
+└─ QA checklist (SME review, lab tested, discrimination check)
+
+LAYER 2B: SOFT_SKILLS_SPEC
+├─ Scenario vignette requirements (300-600 words, stakeholders, conflicts)
+├─ SJT structure (appropriateness ratings 1-5)
+├─ Rasch/2PL targets (a > 0.40)
+└─ QA checklist (SME + Psychologist review)
+
+LAYER 2C: ACADEMIC_SPEC
+├─ MCQ requirements (4+ options, Bloom's level mapping)
+├─ Essay/rubric requirements (3+ dimensions)
+├─ IRT 3PL targets (with guessing parameter)
+└─ QA checklist (peer review, content validity)
+
+LAYER 3: CUSTOM (Optional, per organization)
+└─ Custom validators, scoring rules, metadata fields
+
+================================================================================
+VALIDATION FLOW (AUTO-IMPLEMENTATION)
+================================================================================
+
+1. Creator uploads item (JSON)
+2. System validates against CORE schema
+3. System detects DOMAIN (from item_type or explicit setting)
+4. System loads DOMAIN-SPECIFIC schema
+5. System validates against domain schema
+6. System runs domain-specific business logic
+7. System calculates psychometric targets
+8. RESULT: Pass/Fail with recommendations
+9. If Pass → Route to appropriate review queue (SME / SME+Psych / Peer)
+
+================================================================================
+WHAT'S THE SAME ACROSS ALL DOMAINS?
+================================================================================
+
+✓ Metadata structure (id, version, language, etc.)
+✓ Validation framework (JSON Schema)
+✓ LMS interoperability (xAPI, SCORM)
+✓ Rights management (owner, sharing, license)
+✓ Audit trail (who created, when modified, change history)
+✓ Storage format (JSON)
+
+IMPLICATION: Users don't need to learn 3 different systems. 
+One platform, three specialized pathways.
+
+================================================================================
+DATABASE SCHEMA (SUMMARY)
+================================================================================
+
+TABLE: exam_items
+- id (PK)
+- title, domain, item_type, version, language
+- content (JSON), metadata (JSON), psychometric_properties (JSON)
+- created_at, created_by, last_modified, last_modified_by
+- owner_organization, sharing_permissions, status
+- INDEX on domain, item_type, owner
+
+TABLE: item_validation_log
+- item_id (FK), validation_result (JSON), timestamp
+
+TABLE: item_reviews
+- item_id (FK), reviewer_id, reviewer_role (sme/psychologist/editor)
+- status (pending/in_progress/approved/rejected)
+- comments, timestamps
+
+================================================================================
+QUICK START FOR IMPLEMENTERS
+================================================================================
+
+Step 1: Copy LAYER 1 (core.json) schema → Use as-is
+Step 2: Copy LAYER 2A/B/C (technical/soft_skills/academic.json) schemas
+Step 3: Implement ItemValidator class (pseudocode in architecture doc)
+Step 4: Build validation UI (shows domain, targets, recommendations)
+Step 5: Create review workflow (routes to correct reviewers)
+Step 6: Test with real items (use examples from research doc)
+Step 7: Deploy to production
+
+TIME: Phase 1 = 2-3 weeks (core + technical)
+      Phases 2-4 = 5-7 weeks (soft_skills + academic + launch)
+
+================================================================================
+SUCCESS METRICS
+================================================================================
+
+✓ Creator can build item in <5 minutes (guided by template)
+✓ Validation catches 95% of quality issues before review
+✓ Review process 2x faster (clear per-domain checklist)
+✓ Psychometric quality improves (right targets per domain)
+✓ Platform supports 3 distinct certification markets
+
+================================================================================
+WHAT IF WE DON'T DO THIS?
+================================================================================
+
+Risk 1: Technical items rejected for "not having enough discrimination"
+        (soft skills naturally have lower discrimination)
+
+Risk 2: Soft skills items too vague
+        (no guidance on stakeholder complexity, ambiguity level)
+
+Risk 3: Essay items forced into MCQ format
+        (academic domain's rubric-based scoring not supported)
+
+Risk 4: One review team for all domains
+        (Technical items reviewed by non-technical people, etc.)
+
+Risk 5: Impossible to support both Cisco AND PMI certifications
+        (different standards, different requirements)
+
+BOTTOM LINE: Without domain-aware architecture, quality will suffer.
+             With domain-aware architecture, quality improves across all domains.
+
+================================================================================
+APPROVAL CHECKLIST
+================================================================================
+
+[ ] Decision-makers reviewed EXECUTIVE_SUMMARY.md
+[ ] Technical team reviewed architecture_recommendation.md
+[ ] Stakeholders understand WHY three-layer architecture
+[ ] Budget approved for Phases 1-4 (8-10 weeks)
+[ ] Resources allocated (1 architect, 2 engineers)
+[ ] Timeline confirmed (Phases 1-4 weekly)
+[ ] Phase 1 kick-off scheduled
+
+ONCE ALL CHECKED: Begin Phase 1 immediately
+
+================================================================================
+NEXT ACTIONS FOR GABRIEL
+================================================================================
+
+IMMEDIATE (This week):
+1. Read EXECUTIVE_SUMMARY.md (15 minutes)
+2. Review DECISION_MATRIX.md (10 minutes)
+3. Skim architecture_recommendation.md (JSON schemas)
+4. Decide: Approve three-layer architecture? (YES/NO)
+
+IF YES:
+5. Allocate resources (1 architect, 2 engineers)
+6. Schedule Phase 1 kickoff (Week of April 20)
+
+IF NO or QUESTIONS:
+7. Schedule discussion with research author
+8. Request clarification on specific sections
+
+WEEK 2:
+9. Phase 1 begins (implement LAYER 1 + TECHNICAL_SPEC)
+10. Weekly check-ins on progress
+
+================================================================================
+DELIVERABLES INCLUDED
+================================================================================
+
+1. EXECUTIVE_SUMMARY.md (5 pages) - START HERE
+2. research_assessment_domains.md (30 pages) - DETAILED RESEARCH
+3. ejemplos_reales_items.md (24 pages) - REAL EXAMPLES
+4. netec_architecture_recommendation.md (40 pages) - TECHNICAL BLUEPRINT
+5. INDEX.md (reference guide)
+6. DECISION_MATRIX.md (decision framework)
+7. RECOMMENDATIONS_AT_A_GLANCE.txt (this file)
+
+TOTAL: ~140 KB of research, examples, and architecture recommendations
+
+================================================================================
+CONFIDENCE LEVEL
+================================================================================
+
+HIGH ✓
+
+Findings align with:
+- Published academic standards (AERA/APA/NCME)
+- ISO 17024 (certification bodies standard)
+- Vendor practices (Cisco, PMI, AXELOS all do this)
+- Best practices in educational assessment
+- Multiple independent sources
+
+Limitations:
+- Could not access proprietary item banks (Cisco, PMI full databases)
+- Some psychometric data inferred from published studies
+- Item examples reconstructed from public information
+
+================================================================================
+RESEARCH METHODOLOGY
+================================================================================
+
+✓ Literature review (academic papers, standards organizations)
+✓ Vendor analysis (Cisco, PMI, AXELOS, Universities)
+✓ Standards review (ISO 17024, AERA/APA/NCME, IMS-QTI, SCORM)
+✓ Psychometric principles (IRT theory, discrimination, difficulty)
+✓ Job analysis findings (certification research papers)
+
+Sources: 15+ public standards, 3+ vendor public documentation, 
+         5+ academic papers on assessment design
+
+================================================================================
+FINAL RECOMMENDATION
+================================================================================
+
+IMPLEMENT THE THREE-LAYER ARCHITECTURE
+
+Benefits:
+✓ Support Technical (Cisco, AWS), Soft Skills (PMI, AXELOS), 
+  and Academic (Universities) with ONE platform
+✓ Better quality items (domain-appropriate validation)
+✓ Faster review process (clear per-domain checklists)
+✓ Flexibility for future domains
+✓ Clear creator guidance (templates + examples)
+
+Cost: Moderate (8-10 weeks, 1 architect + 2 engineers)
+Timeline: Ready by June 2026
+
+================================================================================
+
+Status: RESEARCH COMPLETE ✓
+Next Step: DECISION (Approve architecture?)
+Timeline: Decision this week → Phase 1 begins next week
+
+================================================================================
+END OF SUMMARY
+================================================================================
+
+For detailed information, see the other research documents:
+- research_assessment_domains.md (WHY each domain differs)
+- netec_architecture_recommendation.md (HOW to build it)
+- ejemplos_reales_items.md (WHAT real items look like)
+
+Questions? See those documents for complete details and references.
+
+================================================================================
